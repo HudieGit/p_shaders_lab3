@@ -99,14 +99,23 @@ namespace p_shaders_lab3
             GL.BindBuffer(BufferTarget.ArrayBuffer, 0);
         }
 
+        public float AngleX = 0.0f;
+        public float AngleY = 0.0f;
+
         public void Draw(int width, int height)
         {
-            aspect = (float)width / height;
+            float aspect = (float)width / height;
 
             GL.UseProgram(BasicProgramID);
 
-            int uniform_aspect_loc = GL.GetUniformLocation(BasicProgramID, "aspect");
-            GL.Uniform1(uniform_aspect_loc, aspect);
+            int aspectLoc = GL.GetUniformLocation(BasicProgramID, "aspect");
+            GL.Uniform1(aspectLoc, aspect);
+
+            int angleXLoc = GL.GetUniformLocation(BasicProgramID, "angleX");
+            GL.Uniform1(angleXLoc, AngleX);
+
+            int angleYLoc = GL.GetUniformLocation(BasicProgramID, "angleY");
+            GL.Uniform1(angleYLoc, AngleY);
 
             GL.BindBuffer(BufferTarget.ArrayBuffer, vbo_position);
             GL.VertexAttribPointer(attribute_vpos, 3, VertexAttribPointerType.Float, false, 0, 0);
@@ -117,5 +126,7 @@ namespace p_shaders_lab3
             GL.DisableVertexAttribArray(attribute_vpos);
             GL.BindBuffer(BufferTarget.ArrayBuffer, 0);
         }
+
+
     }
 }

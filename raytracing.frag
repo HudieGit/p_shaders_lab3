@@ -87,13 +87,23 @@ STracingRay stack[10];
 int stackSize = 0;
 /*** CAMERA ***/
 uniform float aspect;
+uniform float angleX;
+uniform float angleY;
+
 SCamera initializeDefaultCamera()
 {
     SCamera camera;
     camera.Position = vec3(0.0, 0.0, -8.0);
-    camera.View = vec3(0.0, 0.0, 1.0);
-    camera.Up = vec3(0.0, 1.0, 0.0);
-    camera.Side = vec3(1.0, 0.0, 0.0);
+
+    // вращение камеры
+    float cosX = cos(angleX);
+    float sinX = sin(angleX);
+    float cosY = cos(angleY);
+    float sinY = sin(angleY);
+
+    camera.View = normalize(vec3(sinY * cosX, -sinX, cosY * cosX));
+    camera.Up = normalize(vec3(sinY * sinX, cosX, cosY * sinX));
+    camera.Side = normalize(cross(camera.View, camera.Up));
     camera.Scale = vec2(aspect, 1.0);
     return camera;
 }
@@ -370,6 +380,8 @@ bool isEmpty()
 {
     return stackSize == 0;
 }
+
+
 
 void main(void)
 {
